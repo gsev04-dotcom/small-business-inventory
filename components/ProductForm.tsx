@@ -8,8 +8,8 @@ export default function ProductForm({ addProduct }: {
     const [name, setName] = useState("");
     const [message, setMessage] = useState("");
 
-    function handleSubmit(event: any) {
-        event.preventDefault();
+    function handleSubmit() {
+        
     
 
     if (name === "") {
@@ -25,7 +25,9 @@ export default function ProductForm({ addProduct }: {
     return (
         <div className="bg-white border border-gray-400 p-6 rounded-lg">
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={(event) => {
+                event.preventDefault()
+                handleSubmit}}>
 
                 <label className="font-bold">Product Name:</label>
 
