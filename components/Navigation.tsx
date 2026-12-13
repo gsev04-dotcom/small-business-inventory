@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "../styles/Inventory.module.css";
 
 export default function Navigation() {
 
@@ -7,7 +8,7 @@ export default function Navigation() {
 return (
 
     <div>
-        <nav className="bg-gray-800 text-white p-4 flex flex-wrap justify-center gap-6">
+        <nav className={styles.navigation}>
             <Link href="/" className="hover:text-gray-300">
             Home
             </Link>

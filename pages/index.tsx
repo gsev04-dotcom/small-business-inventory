@@ -1,33 +1,87 @@
 import { useState } from "react";
+import type { Product } from "./_app";
+import styles from "../styles/Inventory.module.css";
 
-export default function Home() {
+export default function Home({ products }: { products: Product[] }) {
 
   const [show, setShow] = useState(true);
+
+  //Count products with low stock 
+  const lowStock = products.filter((product) =>
+  product.quantity > 0 && product.quantity <= 5).length;
+
+  //Count products that are out of stock
+  const outOfStock = products.filter((product) =>
+  product.quantity === 0).length;
+
+  //Calculate total inventory value 
+
+  let totalValue = 0;
+  products.forEach((product) => {
+    totalValue = totalValue + (product.price * product.quantity);
+  })
+
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <div className="bg-white border border-gray-400 rounded-lg p-6">
+    <div className={styles.container}>
+      
 
-      <h2 className="text-2xl font-bold text-center mb-6">Welcome to the Inventory Management System</h2>
+      <h2 className={styles.heading}>Welcome to the Inventory Management System</h2>
 
-      <div className="bg-white border-gray-400 rounded-lg p-6">
+      <div>
         <p>
           THis system helps small business owners organize and manage their products
         </p>
 
-        <button className="bg-blue-950 text-white p-2 rounded mt-4 hover:bg-blue-800"
+        <button
           onClick={() => setShow(!show)}>
 
-            {show ? "Hide" : "show"}
+            
+
+            {show ? "Hide" : "Show"}
         </button>
 
         {show && (
-          <p>
-            Use the menu to add new products and view you inventory.
 
-          </p>
-        )}
+          <div>
+                
+
+        <h2 className={styles.heading}>Inventory Summary</h2>
+          
+        
+       
+      
+        <div className={styles.summary}>
+
+        <div>
+          <h3>Total Products</h3>
+          <p>{products.length}</p>
+          
+          </div>
+          
+          <div>
+            <h3>Low Stock</h3>
+            <p>{lowStock}</p>
+          </div>
+
+          <div>
+            <h3>Out of Stock</h3>
+            <p>{outOfStock}</p>
+          </div>
+
+          <div> 
+            <h3>
+              Total INventory Value
+
+          </h3>
+          <p>${totalValue.toFixed(2)}</p>
+          </div>
+
+        
 
       </div>
+
+      </div>
+        )}
 
       </div>
     </div>

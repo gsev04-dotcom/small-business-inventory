@@ -1,19 +1,21 @@
 import ProductForm from "../components/ProductForm"
+import type { Product } from "./_app";
+import styles from "../styles/Inventory.module.css";
 
 export default function AddProductPage({ addProduct }: {
-    addProduct: (product: string) => void
+    addProduct: (product: Product) => void
 })
 
 
 {
 return (
-    <div className="max-w-lg mx-auto p-6">
+    <div className={styles.container}>
 
-        <h2 className="text-2xl font-bold text-center mb-6">
+        <h2 className={styles.heading}>
             Add New Product
         </h2>
 
-        <ProductForm addProduct={addProduct}/>
+        <ProductForm onSave ={addProduct}/>
 
     </div>
 );
